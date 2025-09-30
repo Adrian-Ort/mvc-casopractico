@@ -1,0 +1,60 @@
+/* ====== Estilos básicos del proyecto (no forman parte del patrón MVC) ====== */
+
+/* Reset mínimo y tipografía */
+* { box-sizing: border-box; }
+:root { --bg:#0f1220; --card:#171a2a; --text:#f1f5f9; --muted:#94a3b8; --accent:#60a5fa; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg), #0b0e1a);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, sans-serif;
+}
+
+/* Layout */
+.container { max-width: 1100px; margin: 32px auto; padding: 0 16px; }
+h1 { font-weight: 700; margin: 0 0 12px; }
+h1 small { display:block; font-size: 0.7em; color: var(--muted); font-weight: 500; }
+
+/* Toolbar */
+.toolbar { display:flex; gap:12px; align-items:center; margin: 16px 0 12px; }
+#reloadBtn {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  background: var(--accent);
+  color: #0b1220;
+  font-weight: 700;
+  cursor: pointer;
+}
+#reloadBtn:hover { filter: brightness(1.05); }
+#search {
+  flex:1;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #0b1220;
+  color: var(--text);
+}
+
+/* Status */
+.status { min-height: 24px; margin-bottom: 12px; color: var(--muted); }
+.status.error { color: #fecaca; }
+
+/* Tabla */
+.table-wrapper {
+  background: var(--card);
+  border: 1px solid #1f2436;
+  border-radius: 14px;
+  padding: 6px;
+  overflow: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,.20);
+}
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; font-size: 14px; color: var(--muted); font-weight: 600;
+  padding: 10px 12px; border-bottom: 1px solid #23273a; position: sticky; top: 0; background: var(--card);
+}
+tbody td { padding: 12px; border-bottom: 1px solid #23273a; }
+tbody tr:hover { background: #111427; }
+.empty { color: var(--muted); padding: 12px; }

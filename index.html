@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Define el tipo de documento y el idioma de la página -->
+  <meta charset="UTF-8"><!-- Codificación de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"><!-- Responsive -->
+  <title>Usuarios (MVC + JSONPlaceholder)</title><!-- Título en pestaña -->
+  <link rel="stylesheet" href="./style.css"><!-- Estilos externos del proyecto -->
+</head>
+<body>
+  <!-- Contenedor principal -->
+  <div class="container">
+    <h1><!-- Título visible de la página -->
+      Consulta de usuarios (Patrón MVC)
+      <small>Fuente: JSONPlaceholder</small>
+    </h1>
+
+    <!-- Controles de la interfaz: recargar y buscar -->
+    <div class="toolbar">
+      <button id="reloadBtn" type="button" title="Vuelve a consultar la API">
+        🔄 Volver a cargar
+      </button>
+      <input id="search" type="search" placeholder="Buscar por nombre, email o ciudad…"
+             aria-label="Caja de búsqueda">
+    </div>
+
+    <!-- Área de mensajes de estado (cargando, error, vacíos) -->
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+
+    <!-- Tabla donde se mostrarán los usuarios -->
+    <div class="table-wrapper">
+      <table id="usersTable">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Usuario</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>Ciudad</th>
+            <th>Empresa</th>
+          </tr>
+        </thead>
+        <tbody><!-- El cuerpo se llena dinámicamente con jQuery --></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Dependencia: jQuery (para manipular el DOM en la Vista) -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Módulos de nuestra app (orden importa si no usamos ES Modules) -->
+  <script src="./js/models/UserModel.js"></script>
+  <script src="./js/views/UserView.js"></script>
+  <script src="./js/controllers/UserController.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>
